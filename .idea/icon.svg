@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Transliteration: ї to i">
+  <clipPath id="tile"><rect width="512" height="512" rx="112"/></clipPath>
+  <g clip-path="url(#tile)">
+    <path fill="#0057B7" d="M0 0h256v512H0z"/>
+    <path fill="#FFD700" d="M256 0h256v512H256z"/>
+  </g>
+  <!-- Ukrainian "ї": two dots -->
+  <g fill="#FFD700">
+    <circle cx="96" cy="136" r="32"/>
+    <circle cx="180" cy="136" r="32"/>
+    <path d="M76 204h92v148h40v48H68v-48h44V252H76z"/>
+  </g>
+  <!-- Latin "i": one dot -->
+  <g fill="#0057B7">
+    <circle cx="374" cy="136" r="32"/>
+    <path d="M312 204h92v148h40v48H304v-48h44V252h-36z"/>
+  </g>
+</svg>
