@@ -1,7 +1,7 @@
 services:
   transliteration_php:
     container_name: "transliteration_php"
-    image: transliteration-php:1.0
+    image: transliteration-php:1.1
     stdin_open: true
     tty: true
     build:

@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the Transliteration library
  *
@@ -13,6 +14,7 @@ declare(strict_types=1);
 namespace Tests\Fresh\Transliteration;
 
 use Fresh\Transliteration\Transliterator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -36,9 +38,7 @@ class RussianToLatinTest extends TestCase
         unset($this->transliterator);
     }
 
-    /**
-     * @dataProvider alphabetProvider
-     */
+    #[DataProvider('alphabetProvider')]
     public function testTransliterationFromRussianToLatin(string $russianText, string $transliteratedText): void
     {
         self::assertEquals($transliteratedText, $this->transliterator->rusToLat($russianText));

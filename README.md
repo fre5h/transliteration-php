@@ -9,11 +9,10 @@ PHP library for transliteration. 🇺🇦 🇬🇧 🔡 🐘
 [![Latest Stable Version](https://img.shields.io/packagist/v/fresh/transliteration.svg?style=flat-square)](https://packagist.org/packages/fresh/transliteration)
 [![Total Downloads](https://img.shields.io/packagist/dt/fresh/transliteration.svg?style=flat-square)](https://packagist.org/packages/fresh/transliteration)
 [![StyleCI](https://styleci.io/repos/15205247/shield?style=flat-square)](https://styleci.io/repos/15205247)
-[![Gitter](https://img.shields.io/badge/gitter-join%20chat-brightgreen.svg?style=flat-square)](https://gitter.im/fre5h/transliteration-php)
 
 ## Requirements 🧐
 
-* PHP >= 8.1
+* PHP >= 8.5
 
 ## Installation 🌱
 
@@ -107,6 +106,4 @@ class Foo
     </tbody>
 </table>
 
-## Contributing 🤝
-
-See [CONTRIBUTING](https://github.com/fre5h/transliteration/blob/master/.github/CONTRIBUTING.md) file.
+> 🧠 Fully written by humans

@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         cacheDirectory="./var/cache/phpunit"
          colors="true"
-         bootstrap="vendor/autoload.php"
 >
     <testsuites>
         <testsuite name="Transliteration Library Test Suite">
@@ -11,9 +10,15 @@
         </testsuite>
     </testsuites>
 
-    <coverage includeUncoveredFiles="false">
+    <source>
         <include>
-            <directory suffix=".php">./src/</directory>
+            <directory>./src/</directory>
         </include>
+        <exclude>
+            <file>./src/TimeConstants.php</file>
+        </exclude>
+    </source>
+
+    <coverage includeUncoveredFiles="false">
     </coverage>
 </phpunit>

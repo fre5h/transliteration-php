@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the Transliteration library
  *
@@ -25,7 +26,7 @@ namespace Fresh\Transliteration;
 class UkrainianToLatin implements TransliteratorInterface
 {
     /** @const array<string, string> */
-    private const UKRAINIAN_TO_LATIN_RULES = [
+    private const array UKRAINIAN_TO_LATIN_RULES = [
         'А' => 'A',
         'Б' => 'B',
         'В' => 'V',
@@ -96,7 +97,7 @@ class UkrainianToLatin implements TransliteratorInterface
     ];
 
     // Only inside words
-    private const VOWEL_EXCEPTIONS = [
+    private const array VOWEL_EXCEPTIONS = [
         'Є' => 'IE',
         'Ї' => 'I',
         'Й' => 'I',

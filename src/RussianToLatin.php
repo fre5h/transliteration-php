@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the Transliteration library
  *
@@ -22,7 +23,7 @@ namespace Fresh\Transliteration;
 class RussianToLatin implements TransliteratorInterface
 {
     /** @const array<string, string> */
-    private const RUSSIAN_TO_LATIN_RULES = [
+    private const array RUSSIAN_TO_LATIN_RULES = [
         'а' => 'a',
         'б' => 'b',
         'в' => 'v',

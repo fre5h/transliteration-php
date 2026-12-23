@@ -12,7 +12,7 @@ jobs:
     name: "Composer Validate"
     steps:
       - name: 'Checkout Code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 'Validate composer.json'
         run: composer validate --no-check-all --strict --no-check-lock
@@ -23,15 +23,15 @@ jobs:
     name: "Composer Install"
     steps:
       - name: 'Checkout Code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 'Setup PHP'
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.4
+          php-version: 8.6
           ini-values: memory_limit=-1
           coverage: none
-          tools: composer:v2 
+          tools: composer:v2
 
       - name: 'Install Dependencies'
         run: composer install --prefer-dist --no-progress --no-interaction
@@ -44,12 +44,12 @@ jobs:
       fail-fast: false
     steps:
       - name: 'Checkout Code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 'Setup PHP'
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.4
+          php-version: 8.6
           ini-values: memory_limit=-1
           coverage: none
           tools: composer:v2
@@ -59,7 +59,7 @@ jobs:
         working-directory: './'
 
       - name: 'Run CodeSniffer'
-        run: ./vendor/bin/phpcs ./ -p --encoding=utf-8 --extensions=php --ignore=vendor --ignore=tests --standard=phpcs.xml
+        run: ./vendor/bin/phpcs ./ -p --encoding=utf-8 --extensions=php --ignore=vendor --standard=phpcs.xml
 
   static-analysis:
     needs: composer-install
@@ -69,12 +69,12 @@ jobs:
       fail-fast: false
     steps:
       - name: 'Checkout Code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 'Setup PHP'
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.4
+          php-version: 8.6
           ini-values: memory_limit=-1
           coverage: none
           tools: composer:v2
@@ -94,13 +94,11 @@ jobs:
       fail-fast: false
       matrix:
         php-version:
-          - '8.1'
-          - '8.2'
-          - '8.3'
-          - '8.4'
+          - '8.5'
+          - '8.6'
     steps:
       - name: 'Checkout Code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 'Setup PHP'
         uses: shivammathur/setup-php@v2
@@ -115,7 +113,7 @@ jobs:
         working-directory: './'
 
       - name: 'Run PHPUnit'
-        run: ./vendor/bin/phpunit -v -c phpunit.xml.dist
+        run: ./vendor/bin/phpunit -c phpunit.xml.dist
 
   code-coverage:
     needs: test
@@ -125,12 +123,12 @@ jobs:
       fail-fast: false
     steps:
       - name: 'Checkout Code'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 'Setup PHP'
         uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.4
+          php-version: 8.6
           ini-values: memory_limit=-1
           coverage: pcov
           tools: composer:v2
@@ -140,15 +138,15 @@ jobs:
         working-directory: './'
 
       - name: 'Run PHPUnit with Code Coverage'
-        run: ./vendor/bin/phpunit -v -c phpunit.xml.dist --coverage-clover=coverage.xml
+        run: ./vendor/bin/phpunit -c phpunit.xml.dist --coverage-clover=coverage.xml
 
       - name: 'Download Coverage Files'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: reports
 
       - name: 'Upload to Codecov'
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage.xml
           fail_ci_if_error: true
